@@ -1,0 +1,117 @@
+﻿@model List<ComercializadoraArica.Models.Producto>
+
+@{
+    ViewData["Title"] = "Comercializadora Arica S.A.";
+}
+
+<div class="container my-4">
+    <!-- Título Principal -->
+    <div class="text-center mb-3">
+        <h2 class="fw-bold">Módulo IA 301: Unidad III - Acceso a Datos</h2>
+        <p class="text-muted fs-5">Probando conexión ADO.NET con MySQL...</p>
+    </div> 
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="fw-bold text-secondary">Bienvenido(a), @ViewBag.Usuario</span>
+        <a asp-controller="Account" asp-action="Logout" class="btn btn-outline-danger btn-sm fw-bold">🔒 Cerrar Sesión</a>
+    </div>
+
+    <!-- Banner Estado del Servidor -->
+    <div class="alert alert-success text-center py-3 shadow-sm border-0" style="background-color: #d1e7dd; color: #0f5132;">
+        <h4 class="alert-heading fw-bold mb-1">Estado del Servidor</h4>
+        @if (ViewBag.ConexionExitosa == true)
+        {
+            <p class="mb-0 fs-6">¡Conexión Web exitosa a MySQL usando appsettings.json!</p>
+        }
+        else
+        {
+            <p class="mb-0 fs-6 text-danger">⚠️ Error al conectar con la base de datos MySQL.</p>
+        }
+    </div>
+
+    <!-- Título Empresa -->
+    <h3 class="text-center fw-bold my-4">Comercializadora Arica S.A.</h3>
+
+    <!-- Formulario Agregar Producto (con Nombre, Stock, Precio y todas las Categorías) -->
+    <form asp-action="Agregar" method="post" class="row g-3 align-items-end mb-4">
+        <div class="col-md-3">
+            <label class="form-label fw-bold">Nombre</label>
+            <input type="text" name="Nombre" class="form-control" required />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label fw-bold">Stock</label>
+            <input type="number" name="Stock" class="form-control" required />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label fw-bold">Precio</label>
+            <input type="number" name="Precio" class="form-control" required />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label fw-bold">Categoría</label>
+            <select name="Categoria" class="form-select">
+                <option value="Verduras">Verduras</option>
+                <option value="Frutas">Frutas</option>
+                <option value="Lacteos">Lácteos</option>
+                <option value="Abarrotes">Abarrotes</option>
+                <option value="Carnes">Carnes</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100 fw-bold" style="background-color: #198754;">Agregar</button>
+        </div>
+    </form>
+
+    <!-- Formulario Filtro/Búsqueda (con todas las Categorías) -->
+    <form asp-action="Index" method="get" class="row g-3 align-items-end mb-4">
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Seleccione una categoría</label>
+            <select name="categoriaBusqueda" class="form-select">
+                <option value="Todas" selected="@(ViewBag.CategoriaSeleccionada == "Todas")">Todas</option>
+                <option value="Verduras" selected="@(ViewBag.CategoriaSeleccionada == "Verduras")">Verduras</option>
+                <option value="Frutas" selected="@(ViewBag.CategoriaSeleccionada == "Frutas")">Frutas</option>
+                <option value="Lacteos" selected="@(ViewBag.CategoriaSeleccionada == "Lacteos")">Lácteos</option>
+                <option value="Abarrotes" selected="@(ViewBag.CategoriaSeleccionada == "Abarrotes")">Abarrotes</option>
+                <option value="Carnes" selected="@(ViewBag.CategoriaSeleccionada == "Carnes")">Carnes</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100 fw-bold" style="background-color: #0d6efd;">Buscar</button>
+        </div>
+    </form>
+
+    <!-- Tabla de Datos -->
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle border">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Stock</th>
+                    <th>Precio</th>
+                    <th>Categoría</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var prod in Model)
+                {
+                    <tr>
+                        <td>@prod.Id</td>
+                        <td>@prod.Nombre</td>
+                        <td>@prod.Stock</td>
+                        <td>$@prod.Precio.ToString("N0")</td>
+                        <td>@prod.Categoria</td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <button type="button" class="btn btn-warning btn-sm text-dark fw-semibold">✏️ Editar</button>
+                                <form asp-action="Eliminar" method="post" style="display:inline;">
+                                    <input type="hidden" name="id" value="@prod.Id" />
+                                    <button type="submit" class="btn btn-danger btn-sm fw-semibold">🗑️ Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
